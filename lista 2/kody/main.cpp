@@ -5,7 +5,8 @@
 #include<string>
 #include"quick_sort.hpp"
 #include"heap_sort.hpp"
-
+#include"max.hpp"
+#include"merge_sort.hpp"
 
 void testuj(const std::vector<int>& vector,const std::string& nazwa){
     std::cout<<" ------------------------\n";
@@ -34,7 +35,7 @@ void testuj(const std::vector<int>& vector,const std::string& nazwa){
         std::cout<< "czy posortowane : " << is_sorted(v.begin(), v.end())<<" \n";
 
     }
-// test zyklego heap sorotowania
+// test zyklego heap sorotowania 
     {
         std::vector<int>v = vector;
         porównanie=0;
@@ -52,8 +53,39 @@ void testuj(const std::vector<int>& vector,const std::string& nazwa){
         TERNARY_HEAP_SORT(v,porównanie,przypisanie);
         std::cout<<" TERENARY_HEAP_SORT: porównania = "<< porównanie<< "\n";
         std::cout<< "przypisania= "<< przypisanie<< " \n";
+        std::cout<< "czy ustawione w kopiec? : " << is_heap(v.begin(), v.end())<<" \n";
+    }
+
+    {
+           std::vector<int>v = vector;
+        porównanie=0;
+        przypisanie=0;
+        for (int x : vector) {
+        MAX_HEAP_INSERT(v, x, porównanie, przypisanie);
+    }
+       
+        std::cout<<" MAX_HEAP_INSERT: porównania = "<< porównanie<< "\n";
+        std::cout<< "przypisania= "<< przypisanie<< " \n";
         std::cout<< "czy posortowane : " << is_sorted(v.begin(), v.end())<<" \n";
     }
+    {
+      std::vector<int>v = vector;
+        porównanie=0;
+        przypisanie=0;
+        MERGE_SORT(v,0, v.size()-1, porównanie,przypisanie);
+        std::cout<<" MERGE_SORT: porównania = "<< porównanie<< "\n";
+        std::cout<< "przypisania= "<< przypisanie<< " \n";
+        std::cout<< "Czy, posorotowane?: " << is_sorted(v.begin(), v.end())<<" \n";
+    }
+
+    {
+    std::vector<int> v = vector;
+    porównanie = 0;
+    przypisanie = 0;
+    BUILD_MAX_HEAPIFY(v, porównanie, przypisanie);
+    std::cout << "BUILD_MAX_HEAPIFY: porownania = " << porównanie << "\n";
+    std::cout << "przypisania = " << przypisanie << "\n";
+    } 
 }
 int main(){
     std::mt19937 gen(42);

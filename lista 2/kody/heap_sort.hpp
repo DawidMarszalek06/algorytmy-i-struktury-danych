@@ -1,6 +1,6 @@
 #include<vector>
 #include<iostream>
-
+#pragma once
 void HEAPIFY(std::vector<int>& v, int heap_size, int i, long long& porównanie, long long& przypisanie){
     int largest=i;
     int left=i*2+1;
